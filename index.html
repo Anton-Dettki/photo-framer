@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Framer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Photo Framer</h1>
+    <p class="tagline">Add a clean white frame to any photo — right in your browser.</p>
+  </header>
+
+  <main>
+    <section id="drop-zone" aria-label="Drop zone">
+      <div id="drop-inner">
+        <svg class="drop-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="8" y="12" width="48" height="36" rx="4" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="23" cy="25" r="4" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M8 40l13-12 10 10 8-8 17 14" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M32 56v-12M26 50l6-6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="drop-text">Drop JPEGs here</p>
+        <p class="drop-subtext">or <button id="choose-btn" type="button">choose files</button></p>
+        <p id="error-msg" class="error" hidden></p>
+      </div>
+      <input id="file-input" type="file" accept="image/jpeg,.jpg,.jpeg" multiple hidden>
+    </section>
+
+    <section id="workspace" hidden>
+      <div id="grid-wrap">
+        <div id="photo-grid"></div>
+      </div>
+
+      <aside id="controls">
+        <div class="control-group">
+          <label class="control-label">Style</label>
+          <div class="segmented" role="group" aria-label="Frame style">
+            <button class="seg-btn active" data-style="uniform" type="button">Uniform</button>
+            <button class="seg-btn" data-style="polaroid" type="button">Polaroid</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="thickness-slider">
+            Thickness
+            <span id="thickness-val" class="value-badge">6%</span>
+          </label>
+          <input id="thickness-slider" type="range" min="0" max="15" step="0.5" value="6">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="color-picker">Frame color</label>
+          <input id="color-picker" type="color" value="#ffffff">
+        </div>
+
+        <div class="control-group" id="polaroid-group" hidden>
+          <label class="control-label" for="bottom-slider">
+            Bottom extra
+            <span id="bottom-val" class="value-badge">3×</span>
+          </label>
+          <input id="bottom-slider" type="range" min="1" max="5" step="0.25" value="3">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="ratio-select">Instagram ratio</label>
+          <select id="ratio-select">
+            <option value="none">None — keep as-is</option>
+            <option value="auto">Auto — Portrait 4:5 / Landscape 1.91:1</option>
+            <option value="1">1:1 Square</option>
+            <option value="0.8">4:5 Portrait</option>
+            <option value="1.9108">1.91:1 Landscape</option>
+          </select>
+          <p id="ratio-hint" class="ratio-hint" hidden></p>
+        </div>
+
+        <div class="control-actions">
+          <button id="instagram-btn" type="button" class="btn-instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg>
+            Instagram Ready
+          </button>
+          <button id="download-btn" type="button" class="btn-primary">Download all</button>
+          <button id="add-more-btn" type="button" class="btn-ghost">Add more photos</button>
+          <button id="reset-btn" type="button" class="btn-ghost btn-danger">Clear all</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <p>Images are processed entirely in your browser — nothing is uploaded.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
